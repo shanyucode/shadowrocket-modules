@@ -1,29 +1,34 @@
 #!name=Hongguo AdBlock
-#!desc=更新时间：2026-12-19 | 红果短剧去广告（含 reading-ad 素材拦截），需开启 HTTPS 解密并信任证书
+#!desc=更新时间：2026-12-19 v2 | 补齐 hl/lf/lq 全机房广告接口拦截，移除视频流硬拦截防黑屏卡读秒
 
 [Rule]
-AND,((DOMAIN,ads3-normal-lf.zijieapi.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,ads5-normal-lf.zijieapi.com),(PROTOCOL,UDP)),REJECT
-DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
-AND,((DOMAIN-SUFFIX,qznovelvod.com),(DOMAIN-KEYWORD,-reading-ad-)),REJECT
+# 字节广告计费接口（全机房 hl / lf / lq）
 DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT,extended-matching
 DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
-DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT,extended-matching
-DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT,extended-matching
-DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT,extended-matching
-DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT,extended-matching
-DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT,extended-matching
-DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT,extended-matching
-DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT,extended-matching
-DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT,extended-matching
-DOMAIN,lf3-ad-union-sdk.pglstatp-toutiao.com,REJECT,extended-matching
-DOMAIN,lf6-ad-union-sdk.pglstatp-toutiao.com,REJECT,extended-matching
-DOMAIN,p3-ad-sign.byteimg.com,REJECT,extended-matching
-DOMAIN,p6-ad-sign.byteimg.com,REJECT,extended-matching
-DOMAIN,p9-ad-sign.byteimg.com,REJECT,extended-matching
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT,extended-matching
 
-[URL Rewrite]
-^https://ads(?:3|5)-normal-lf\.zijieapi\.com(?::443)?/ reject-dict
+# 广告位调度 TNC
+DOMAIN,tnc0-aliec2.zijieapi.com,REJECT,extended-matching
+DOMAIN,tnc0-alisc1.zijieapi.com,REJECT,extended-matching
+DOMAIN,tnc3-aliec2.zijieapi.com,REJECT,extended-matching
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT,extended-matching
+DOMAIN,tnc3-bjlgy.zijieapi.com,REJECT,extended-matching
 
-[MITM]
-hostname = %APPEND% ads3-normal-lf.zijieapi.com,ads5-normal-lf.zijieapi.com
+# 穿山甲 / 巨量广告联盟 SDK 全家族
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN,ad.toutiao.com,REJECT,extended-matching
+DOMAIN,ad.oceanengine.com,REJECT,extended-matching
+
+# 广告素材签名与激励弹窗 SDK（不碰 -novel-sign 与 qznovelvod 视频流，防黑屏卡读秒）
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN,hongguoapp.com,REJECT,extended-matching
+DOMAIN,praisewindow.ugsdk.cn,REJECT,extended-matching
+DOMAIN,zlink.ugsdk.cn,REJECT,extended-matching
