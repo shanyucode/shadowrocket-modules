@@ -1,9 +1,11 @@
-#!name=iFansClub - Hongguo
-#!desc=更新时间：2026-11-15 | 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块
+#!name=Hongguo AdBlock
+#!desc=更新时间：2026-12-19 | 红果短剧去广告（含 reading-ad 素材拦截），需开启 HTTPS 解密并信任证书
 
 [Rule]
 AND,((DOMAIN,ads3-normal-lf.zijieapi.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,ads5-normal-lf.zijieapi.com),(PROTOCOL,UDP)),REJECT
+DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
+AND,((DOMAIN-SUFFIX,qznovelvod.com),(DOMAIN-KEYWORD,-reading-ad-)),REJECT
 DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching
 DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
 DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT,extended-matching
